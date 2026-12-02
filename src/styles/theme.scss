@@ -1,0 +1,84 @@
+// Bootstrap theme tokens are overridden before importing Bootstrap.
+// Keep design decisions here so component styles consume theme utilities.
+$primary: #254f9e;
+$border-radius: 0.75rem;
+$border-radius-lg: 1rem;
+$font-family-sans-serif: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+$body-bg: #f6f8fc;
+$body-color: #17243a;
+$enable-shadows: true;
+
+@import "bootstrap/scss/bootstrap";
+
+:root {
+  font-family: $font-family-sans-serif;
+}
+
+body {
+  min-width: 20rem;
+}
+
+.page-header {
+  background: linear-gradient(135deg, tint-color($primary, 94%), $white);
+  border-bottom: 1px solid $border-color;
+}
+
+.page-header .lead {
+  color: $secondary;
+  max-width: 42rem;
+}
+
+.eyebrow {
+  color: $primary;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.kyc-demo-control {
+  min-width: 13rem;
+}
+
+.property-card {
+  border-color: $border-color;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.property-card:hover {
+  transform: translateY(-0.15rem);
+  box-shadow: $box-shadow-lg !important;
+}
+
+.filter-panel {
+  border-color: $border-color;
+}
+
+.empty-state {
+  background: $white;
+  border: 1px dashed $border-color;
+  border-radius: $border-radius;
+}
+
+.modal-backdrop-custom {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  display: grid;
+  place-items: center;
+  padding: $spacer;
+  background: rgba($black, 0.5);
+}
+
+.property-details-modal {
+  width: min(100%, 34rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .property-card {
+    transition: none;
+  }
+
+  .property-card:hover {
+    transform: none;
+  }
+}
